@@ -1,0 +1,32 @@
+---
+# Damage Control Unified Safety Policy
+
+bashToolPatterns:
+  # Hard-block patterns
+  - pattern: "\\brm\\s+-[rRf]"
+    block: true
+    description: "Nuke protection: rm -rf is hard-blocked."
+  - pattern: "DELETE FROM users;"
+    block: true
+    description: "Database wipe protection."
+
+  # Ask patterns (triggers permission dialog)
+  - pattern: "DELETE FROM .*"
+    ask: true
+    description: "Database deletion requires explicit confirmation."
+  - pattern: "\\bchmod\\s+777"
+    ask: true
+    description: "Broad permissions grant requires confirmation."
+
+zeroAccessPaths:
+  - "~/.secrets"
+  - "~/.ssh"
+  - "/etc/shadow"
+
+readOnlyPaths:
+  - "/usr/bin"
+  - "/var/log"
+
+noDeletePaths:
+  - "specs/completed/"
+  - "ai-docs/"

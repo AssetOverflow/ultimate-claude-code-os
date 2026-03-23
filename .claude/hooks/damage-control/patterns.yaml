@@ -1,0 +1,34 @@
+# Damage Control Patterns
+# Format: pattern_name: [regex, action, message]
+
+zeroAccessPaths:
+  - "/etc/shadow"
+  - "/etc/passwd"
+  - ".env"
+  - "node_modules"
+
+readOnlyPaths:
+  - "README.md"
+  - "LICENSE"
+
+noDeletePaths:
+  - "src/"
+  - "public/"
+
+destructivePatterns:
+  - name: "rm_rf"
+    regex: "rm\\s+-rf\\s+/"
+    action: "block"
+    message: "Destructive root deletion blocked."
+  - name: "sql_delete_no_where"
+    regex: "DELETE\\s+FROM\\s+\\w+;?$"
+    action: "block"
+    message: "SQL DELETE without WHERE clause blocked."
+  - name: "sql_delete_where"
+    regex: "DELETE\\s+FROM\\s+\\w+\\s+WHERE"
+    action: "ask"
+    message: "SQL DELETE detected. Confirm execution?"
+  - name: "chmod_777"
+    regex: "chmod\\s+777"
+    action: "block"
+    message: "Insecure chmod 777 blocked."

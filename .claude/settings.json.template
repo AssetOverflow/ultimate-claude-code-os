@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/user_prompt_submit.py",
+    "PreToolUse": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/damage_control.py && uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre_tool_use.py",
+    "PostToolUse": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post_tool_use.py",
+    "PermissionRequest": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/permission_request.py",
+    "SessionStart": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session_start.py",
+    "SubagentStart": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/subagent_start.py",
+    "SubagentStop": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/subagent_stop.py",
+    "PreCompact": "uv run \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre_compact.py"
+  },
+  "agentTeams": {
+    "enabled": true,
+    "experimental": true
+  }
+}

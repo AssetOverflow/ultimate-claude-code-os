@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "userPromptSubmit": "uv run .claude/hooks/user_prompt_submit.py",
+    "preToolUse": "uv run .claude/hooks/damage_control/damage_control.py",
+    "postToolUse": "uv run .claude/hooks/post_tool_use.py",
+    "postToolUseFailure": "uv run .claude/hooks/post_tool_use_failure.py",
+    "permissionRequest": "uv run .claude/hooks/permission_request.py",
+    "sessionStart": "uv run .claude/hooks/session_start.py",
+    "sessionEnd": "uv run .claude/hooks/session_end.py",
+    "subagentStart": "uv run .claude/hooks/subagent_start.py",
+    "subagentStop": "uv run .claude/hooks/subagent_stop.py",
+    "preCompact": "uv run .claude/hooks/pre_compact.py",
+    "notification": "uv run .claude/hooks/notification.py",
+    "stop": "uv run .claude/hooks/stop.py"
+  }
+}
